@@ -1,0 +1,59 @@
+error: `#[cron]` is not for a class that handles requests. Move the method to an `#[injectable]` class, and list that in `providers`
+  --> tests/ui/ws_x9_called_by_other_crates.rs:14:5
+   |
+14 |     #[cron("0 0 3 * * *")]
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+
+error: `#[pravel_event_emitter::on_event]` is not for a class that handles requests. Move the method to an `#[injectable]` class, and list that in `providers`
+  --> tests/ui/ws_x9_called_by_other_crates.rs:18:5
+   |
+18 |     #[pravel_event_emitter::on_event("order.created")]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `#[on]` is not for a class that handles requests. Move the method to an `#[injectable]` class, and list that in `providers`
+  --> tests/ui/ws_x9_called_by_other_crates.rs:23:5
+   |
+23 |     #[on(interval(5))]
+   |     ^^^^^^^^^^^^^^^^^^
+
+error: `#[interval]` is not for a class that handles requests. Move the method to an `#[injectable]` class, and list that in `providers`
+  --> tests/ui/ws_x9_called_by_other_crates.rs:27:5
+   |
+27 |     #[interval(5)]
+   |     ^^^^^^^^^^^^^^
+
+error: `#[timeout]` is not for a class that handles requests. Move the method to an `#[injectable]` class, and list that in `providers`
+  --> tests/ui/ws_x9_called_by_other_crates.rs:28:5
+   |
+28 |     #[timeout(5)]
+   |     ^^^^^^^^^^^^^
+
+error: `#[process]` is not for a class that handles requests. Move the method to an `#[injectable]` class, and list that in `providers`
+  --> tests/ui/ws_x9_called_by_other_crates.rs:29:5
+   |
+29 |     #[process]
+   |     ^^^^^^^^^^
+
+error: `#[saga]` is not for a class that handles requests. Move the method to an `#[injectable]` class, and list that in `providers`
+  --> tests/ui/ws_x9_called_by_other_crates.rs:30:5
+   |
+30 |     #[saga]
+   |     ^^^^^^^
+
+error: `#[command_handler]` is not for a class that handles requests. Move the method to an `#[injectable]` class, and list that in `providers`
+  --> tests/ui/ws_x9_called_by_other_crates.rs:31:5
+   |
+31 |     #[command_handler]
+   |     ^^^^^^^^^^^^^^^^^^
+
+error: `#[query_handler]` is not for a class that handles requests. Move the method to an `#[injectable]` class, and list that in `providers`
+  --> tests/ui/ws_x9_called_by_other_crates.rs:32:5
+   |
+32 |     #[query_handler]
+   |     ^^^^^^^^^^^^^^^^
+
+error: `#[events_handler]` is not for a class that handles requests. Move the method to an `#[injectable]` class, and list that in `providers`
+  --> tests/ui/ws_x9_called_by_other_crates.rs:33:5
+   |
+33 |     #[events_handler]
+   |     ^^^^^^^^^^^^^^^^^

@@ -1,0 +1,89 @@
+error: `#[subscribe_message]` belongs on a method, not on the gateway
+  --> tests/ui/ws_x6_wrong_place.rs:14:1
+   |
+14 | #[subscribe_message("block")]
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `#[message_body]` belongs on a parameter, not on the gateway
+  --> tests/ui/ws_x6_wrong_place.rs:15:1
+   |
+15 | #[message_body]
+   | ^^^^^^^^^^^^^^^
+
+error: `#[message_body]` belongs on a parameter of the method
+  --> tests/ui/ws_x6_wrong_place.rs:19:5
+   |
+19 |     #[message_body]
+   |     ^^^^^^^^^^^^^^^
+
+error: `#[subscribe_message]` belongs on the method
+  --> tests/ui/ws_x6_wrong_place.rs:24:34
+   |
+24 |     async fn on_parameter(&self, #[subscribe_message("b")] a: String, #[message_body] #[use_pipes(Trim)] b: String) {}
+   |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `#[use_pipes]` belongs on the method. For a pipe on one parameter, write `#[custom(message_body().pipe(ParseIntPipe))]`
+  --> tests/ui/ws_x6_wrong_place.rs:24:87
+   |
+24 |     async fn on_parameter(&self, #[subscribe_message("b")] a: String, #[message_body] #[use_pipes(Trim)] b: String) {}
+   |                                                                                       ^^^^^^^^^^^^^^^^^^
+
+error: `#[connected_socket]` cannot be on `self`. Move it to another parameter
+  --> tests/ui/ws_x6_wrong_place.rs:28:22
+   |
+28 |     async fn on_self(#[connected_socket] &self) {}
+   |                      ^^^^^^^^^^^^^^^^^^^
+
+error: `idle` is not a handler. Add `#[subscribe_message("..")]`, `#[handle_connection]` or `#[handle_disconnect]`
+  --> tests/ui/ws_x6_wrong_place.rs:31:5
+   |
+31 |     #[use_guards(Auth)]
+   |     ^^^^^^^^^^^^^^^^^^^
+
+error: `idle` is not a handler. Add `#[subscribe_message("..")]`, `#[handle_connection]` or `#[handle_disconnect]`
+  --> tests/ui/ws_x6_wrong_place.rs:32:26
+   |
+32 |     async fn idle(&self, #[message_body] text: String) {}
+   |                          ^^^^^^^^^^^^^^^
+
+error: `#[handle_disconnect]` has no message to read. Remove this parameter, or use `#[connected_socket]`
+  --> tests/ui/ws_x6_wrong_place.rs:36:27
+   |
+36 |     async fn leave(&self, #[message_body] text: String) {}
+   |                           ^^^^^^^^^^^^^^^
+
+error: `#[handle_connection]` takes no arguments. Remove them
+  --> tests/ui/ws_x6_wrong_place.rs:39:5
+   |
+39 |     #[handle_connection("chat")]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `#[connected_socket]` takes no arguments. Remove them
+  --> tests/ui/ws_x6_wrong_place.rs:40:29
+   |
+40 |     async fn connect(&self, #[connected_socket("id")] client: WsClient) {}
+   |                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `#[message_body]` takes at most the name of a field: `#[message_body("id")]`. For a pipe, write `#[custom(message_body_field("id").pipe(ParseIntPipe))]`
+  --> tests/ui/ws_x6_wrong_place.rs:44:26
+   |
+44 |     async fn body(&self, #[message_body(id)] a: i64, #[message_body("id", ParseIntPipe)] b: i64) {}
+   |                          ^^^^^^^^^^^^^^^^^^^
+
+error: `#[message_body]` takes at most the name of a field: `#[message_body("id")]`. For a pipe, write `#[custom(message_body_field("id").pipe(ParseIntPipe))]`
+  --> tests/ui/ws_x6_wrong_place.rs:44:54
+   |
+44 |     async fn body(&self, #[message_body(id)] a: i64, #[message_body("id", ParseIntPipe)] b: i64) {}
+   |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `#[subscribe_message]` is not supported inside `#[cfg_attr]`. Write the method or the `impl` block twice, each under its own `#[cfg]`
+  --> tests/ui/ws_x6_wrong_place.rs:47:5
+   |
+47 |     #[cfg_attr(all(), subscribe_message("e"))]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `new` is the constructor and cannot be a handler. Remove `#[subscribe_message]`, or rename the method
+  --> tests/ui/ws_x6_wrong_place.rs:57:5
+   |
+57 |     #[subscribe_message("new")]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^

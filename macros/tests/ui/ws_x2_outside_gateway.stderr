@@ -1,0 +1,23 @@
+error: pravel cannot tell where `text` comes from, because `#[route]` can be of any kind. Add `#[param("text")]`, `#[query]`, `#[body]` or another source
+  --> tests/ui/ws_x2_outside_gateway.rs:14:25
+   |
+14 |     async fn say(&self, #[message_body] text: String) -> String {
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: cannot find attribute `subscribe_message` in this scope
+  --> tests/ui/ws_x2_outside_gateway.rs:19:7
+   |
+19 |     #[subscribe_message("hear")]
+   |       ^^^^^^^^^^^^^^^^^
+   |
+note: `subscribe_message` is imported here, but it is a function, not an attribute
+  --> tests/ui/ws_x2_outside_gateway.rs:4:5
+   |
+ 4 | use pravel_websockets::subscribe_message;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: cannot find attribute `message_body` in this scope
+  --> tests/ui/ws_x2_outside_gateway.rs:14:27
+   |
+14 |     async fn say(&self, #[message_body] text: String) -> String {
+   |                           ^^^^^^^^^^^^

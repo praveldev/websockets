@@ -1,0 +1,53 @@
+error: route parameters are owned: write `WsClient` or another owned type
+  --> tests/ui/ws_x4_no_source.rs:38:38
+   |
+38 |     async fn borrowed(&self, client: &WsClient, text: &str) {}
+   |                                      ^^^^^^^^^
+
+error: route parameters are owned: write `String` or another owned type
+  --> tests/ui/ws_x4_no_source.rs:38:55
+   |
+38 |     async fn borrowed(&self, client: &WsClient, text: &str) {}
+   |                                                       ^^^^
+
+error: pravel cannot tell which of `room` and `text` is the message data. Read single fields with `#[message_body("field")]`, or put them in one struct
+  --> tests/ui/ws_x4_no_source.rs:18:57
+   |
+18 |     async fn two(&self, client: WsClient, room: String, text: String) {}
+   |                                                         ^^^^^^^^^^^^
+
+error: `all` is already the message data. Read one field with `#[message_body("field")]` on `text`, or put both in one struct
+  --> tests/ui/ws_x4_no_source.rs:22:56
+   |
+22 |     async fn taken(&self, #[message_body] all: String, text: String) {}
+   |                                                        ^^^^^^^^^^^^
+
+error: add `#[context]` to `ctx`
+  --> tests/ui/ws_x4_no_source.rs:26:26
+   |
+26 |     async fn hear(&self, ctx: ExecutionContext, db: Arc<String>) {}
+   |                          ^^^^^^^^^^^^^^^^^^^^^
+
+error: `db` is shared, so it is not read from the message. Add `#[request_scoped]`, or make it a field of the gateway
+  --> tests/ui/ws_x4_no_source.rs:26:49
+   |
+26 |     async fn hear(&self, ctx: ExecutionContext, db: Arc<String>) {}
+   |                                                 ^^^^^^^^^^^^^^^
+
+error: `#[handle_connection]` has no message, so pravel does not know where `token` comes from. Remove it, or add `#[context]` or `#[custom(..)]`
+  --> tests/ui/ws_x4_no_source.rs:30:47
+   |
+30 |     async fn connect(&self, client: WsClient, token: String) {}
+   |                                               ^^^^^^^^^^^^^
+
+error: pravel does not know where `text` comes from. Add `#[message_body]`, `#[connected_socket]`, `#[context]` or `#[custom(..)]`
+  --> tests/ui/ws_x4_no_source.rs:34:27
+   |
+34 |     async fn built(&self, text: String) {}
+   |                           ^^^^^^^^^^^^
+
+error: a handler takes at most 8 parameters. Group `i` and others in one struct for the message data
+  --> tests/ui/ws_x4_no_source.rs:52:9
+   |
+52 |         #[message_body("i")] i: i64,
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -1,0 +1,183 @@
+error: route parameters are owned: write `String` or another owned type
+  --> tests/ui/ws_x8_twice_and_types.rs:28:52
+   |
+28 |     async fn borrowed(&self, #[message_body] text: &str) {}
+   |                                                    ^^^^
+
+error: a method has one of the attributes that start a handler. Remove this one, or add another method
+  --> tests/ui/ws_x8_twice_and_types.rs:19:5
+   |
+19 |     #[subscribe_message("b")]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: a parameter has one source. Remove this attribute, or add another parameter
+  --> tests/ui/ws_x8_twice_and_types.rs:24:45
+   |
+24 |     async fn sources(&self, #[message_body] #[connected_socket] text: String) {}
+   |                                             ^^^^^^^^^^^^^^^^^^^
+
+error[E0277]: the trait bound `Opaque: serde::de::DeserializeOwned` is not satisfied
+  --> tests/ui/ws_x8_twice_and_types.rs:39:50
+   |
+39 |     async fn opaque(&self, #[message_body] data: Opaque) {}
+   |                                                  ^^^^^^
+   |                                                  |
+   |                                                  unsatisfied trait bound
+   |                                                  required by a bound introduced by this call
+   |
+help: the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `Opaque`
+  --> tests/ui/ws_x8_twice_and_types.rs:9:1
+   |
+ 9 | struct Opaque;
+   | ^^^^^^^^^^^^^
+   = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+             &'a [u8]
+             &'a std::path::Path
+             &'a str
+             ()
+             (T,)
+             (T0, T1)
+             (T0, T1, T2)
+             (T0, T1, T2, T3)
+           and $N others
+   = note: required for `Opaque` to implement `serde_core::de::DeserializeOwned`
+note: required by a bound in `WsArg::<P>::to`
+  --> $WORKSPACE/src/gateway.rs
+   |
+   | impl<P: PipeTransform<Value, Output = Value>> WsArg<P> {
+...
+   |     pub fn to<T: DeserializeOwned + Send + 'static>(self) -> WsArg<Then<P, DeserializePipe<T>>> {
+   |                  ^^^^^^^^^^^^^^^^ required by this bound in `WsArg::<P>::to`
+
+error[E0277]: the trait bound `Opaque: serde::Deserialize<'de>` is not satisfied
+  --> tests/ui/ws_x8_twice_and_types.rs:39:50
+   |
+35 | #[gateway]
+   | ---------- in this attribute macro expansion
+...
+39 |     async fn opaque(&self, #[message_body] data: Opaque) {}
+   |                                                  ^^^^^^ unsatisfied trait bound
+   |
+help: the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `Opaque`
+  --> tests/ui/ws_x8_twice_and_types.rs:9:1
+   |
+ 9 | struct Opaque;
+   | ^^^^^^^^^^^^^
+   = note: for local types consider adding `#[derive(serde::Deserialize)]` to your `Opaque` type
+   = note: for types from other crates check whether the crate offers a `serde` feature flag
+   = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+             &'a [u8]
+             &'a std::path::Path
+             &'a str
+             ()
+             (T,)
+             (T0, T1)
+             (T0, T1, T2)
+             (T0, T1, T2, T3)
+           and $N others
+   = note: required for `Opaque` to implement `serde_core::de::DeserializeOwned`
+   = note: required for `DeserializePipe<Opaque>` to implement `PipeTransform`
+   = note: this error originates in the attribute macro `::pravel::controller` which comes from the expansion of the attribute macro `gateway` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `Opaque: serde::Deserialize<'de>` is not satisfied
+   --> tests/ui/ws_x8_twice_and_types.rs:39:14
+    |
+ 35 | #[gateway]
+    | ---------- in this attribute macro expansion
+...
+ 39 |     async fn opaque(&self, #[message_body] data: Opaque) {}
+    |              ^^^^^^ unsatisfied trait bound
+    |
+help: the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `Opaque`
+   --> tests/ui/ws_x8_twice_and_types.rs:9:1
+    |
+  9 | struct Opaque;
+    | ^^^^^^^^^^^^^
+    = note: for local types consider adding `#[derive(serde::Deserialize)]` to your `Opaque` type
+    = note: for types from other crates check whether the crate offers a `serde` feature flag
+    = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+              &'a [u8]
+              &'a std::path::Path
+              &'a str
+              ()
+              (T,)
+              (T0, T1)
+              (T0, T1, T2)
+              (T0, T1, T2, T3)
+            and $N others
+    = note: required for `Opaque` to implement `serde_core::de::DeserializeOwned`
+    = note: required for `DeserializePipe<Opaque>` to implement `PipeTransform`
+    = note: 1 redundant requirement hidden
+    = note: required for `Then<Identity, DeserializePipe<Opaque>>` to implement `PipeTransform`
+    = note: required for `WsArg<Then<Identity, DeserializePipe<Opaque>>>` to implement `ParamSource`
+    = note: required for `(WsArg<Then<Identity, DeserializePipe<Opaque>>>,)` to implement `ParamSources`
+note: required by a bound in `RouteBuilder::<(), K>::params`
+   --> $PRAVEL/crates/core/src/route.rs:230:22
+    |
+215 | impl<K: RouteTrigger> RouteBuilder<(), K> {
+...
+230 |     pub fn params<P: ParamSources>(self, params: P) -> RouteBuilder<P, K> {
+    |                      ^^^^^^^^^^^^ required by this bound in `RouteBuilder::<(), K>::params`
+    = note: this error originates in the attribute macro `::pravel::controller` which comes from the expansion of the attribute macro `gateway` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0599]: the method `handler` exists for struct `RouteBuilder<(WsArg<Then<Identity, DeserializePipe<Opaque>>>,), TransportTrigger>`, but its trait bounds were not satisfied
+  --> tests/ui/ws_x8_twice_and_types.rs:39:14
+   |
+ 9 | struct Opaque;
+   | ------------- doesn't satisfy `Opaque: serde_core::de::Deserialize<'de>`
+...
+35 | #[gateway]
+   | ---------- in this attribute macro expansion
+...
+38 |     #[subscribe_message("e")]
+39 |     async fn opaque(&self, #[message_body] data: Opaque) {}
+   |              ^^^^^^ method cannot be called due to unsatisfied trait bounds
+   |
+   = note: the following trait bounds were not satisfied:
+           `Opaque: serde_core::de::Deserialize<'de>`
+           which is required by `(WsArg<Then<Identity, DeserializePipe<Opaque>>>,): ParamSources`
+   = note: this error originates in the attribute macro `::pravel::controller` which comes from the expansion of the attribute macro `gateway` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: this parameter receives `WsClient`, but its type is `std::string::String`
+   --> tests/ui/ws_x8_twice_and_types.rs:43:56
+    |
+ 35 | #[gateway]
+    | ---------- in this attribute macro expansion
+...
+ 43 |     async fn client(&self, #[connected_socket] client: String) {}
+    |                                                        ^^^^^^ expected `WsClient`
+    |
+    = help: the trait `pravel::__private::Produces<std::string::String>` is not implemented for `WsClient`
+    = note: change the type, or end the pipes with one that produces `std::string::String`, such as `DeserializePipe::<std::string::String>::new()`
+note: required by a bound in `pravel::__private::argument`
+   --> $PRAVEL/crates/core/src/__private.rs:271:16
+    |
+269 | pub fn argument<T, S: ParamSource>(source: S) -> S
+270 | where
+271 |     S::Output: Produces<T>,
+    |                ^^^^^^^^^^^ required by this bound in `argument`
+    = note: this error originates in the attribute macro `::pravel::controller` which comes from the expansion of the attribute macro `gateway` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0631]: type mismatch in closure arguments
+   --> tests/ui/ws_x8_twice_and_types.rs:43:14
+    |
+ 35 | #[gateway]
+    | ---------- in this attribute macro expansion
+...
+ 43 |     async fn client(&self, #[connected_socket] client: String) {}
+    |              ^^^^^^
+    |              |
+    |              expected due to this
+    |              found signature defined here
+    |
+    = note: expected closure signature `fn(Arc<Types>, WsClient) -> _`
+               found closure signature `fn(Arc<Types>, std::string::String) -> _`
+    = note: required for `{closure@$DIR/tests/ui/ws_x8_twice_and_types.rs:43:14: 43:20}` to implement `pravel::Handler<Types, (WsClient,)>`
+note: required by a bound in `RouteBuilder::<P, K>::handler`
+   --> $PRAVEL/crates/core/src/route.rs:311:38
+    |
+243 | impl<P: ParamSources, K: RouteTrigger> RouteBuilder<P, K> {
+...
+311 |     pub fn handler<C: Controller, F: Handler<C, P::Output>>(self, handler: F) -> Route<C> {
+    |                                      ^^^^^^^^^^^^^^^^^^^^^ required by this bound in `RouteBuilder::<P, K>::handler`
+    = note: this error originates in the attribute macro `::pravel::controller` which comes from the expansion of the attribute macro `gateway` (in Nightly builds, run with -Z macro-backtrace for more info)

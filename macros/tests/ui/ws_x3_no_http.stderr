@@ -1,0 +1,15 @@
+error[E0308]: mismatched types
+  --> tests/ui/ws_x3_no_http.rs:12:42
+   |
+12 |     let _ = WsAdapter::new("/ws").attach(app, server);
+   |                                   ------ ^^^ expected `&mut App<_, AxumAdapter>`, found `&mut App<Root, NoHttp>`
+   |                                   |
+   |                                   arguments to this method are incorrect
+   |
+   = note: expected mutable reference `&mut App<_, AxumAdapter>`
+              found mutable reference `&mut App<Root, NoHttp>`
+note: method defined here
+  --> $WORKSPACE/src/adapter.rs
+   |
+   |     pub fn attach<M: Module>(
+   |            ^^^^^^

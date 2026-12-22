@@ -1,0 +1,23 @@
+error: `#[gateway]` takes no arguments. The path is given in `main`: `WsAdapter::new("/ws")`
+  --> tests/ui/ws_x7_wrong_item.rs:10:11
+   |
+10 | #[gateway("/chat")]
+   |           ^^^^^^^
+
+error: `#[gateway]` already makes the class a controller. Remove `#[controller]`
+  --> tests/ui/ws_x7_wrong_item.rs:11:1
+   |
+11 | #[controller("chat")]
+   | ^^^^^^^^^^^^^^^^^^^^^
+
+error: `#[gateway]` goes on the `impl X` block that contains the handlers
+  --> tests/ui/ws_x7_wrong_item.rs:17:8
+   |
+17 | struct Wrong;
+   |        ^^^^^
+
+error: `#[gateway]` goes on the `impl X` block that contains the handlers
+  --> tests/ui/ws_x7_wrong_item.rs:20:6
+   |
+20 | impl Clone for Chat {
+   |      ^^^^^

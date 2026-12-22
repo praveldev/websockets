@@ -1,0 +1,53 @@
+error: `#[version]` is for HTTP routes. Remove it from the gateway
+  --> tests/ui/ws_x5_http_in_gateway.rs:13:1
+   |
+13 | #[version("1")]
+   | ^^^^^^^^^^^^^^^
+
+error: `#[get]` handles HTTP requests, and a gateway handles messages. Use `#[subscribe_message("..")]`, or move the method to a `#[controller]`
+  --> tests/ui/ws_x5_http_in_gateway.rs:16:5
+   |
+16 |     #[get("cats/:id")]
+   |     ^^^^^^^^^^^^^^^^^^
+
+error: `#[message_pattern]` handles messages of a microservice, not of a gateway. Use `#[subscribe_message("..")]`, or move the method to a `#[controller]`
+  --> tests/ui/ws_x5_http_in_gateway.rs:20:5
+   |
+20 |     #[message_pattern("sum")]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `#[post]` handles HTTP requests, and a gateway handles messages. Use `#[subscribe_message("..")]`, or move the method to a `#[controller]`
+  --> tests/ui/ws_x5_http_in_gateway.rs:25:5
+   |
+25 |     #[pravel::post]
+   |     ^^^^^^^^^^^^^^^
+
+error: `#[http_code]` is for HTTP routes. Remove it from the gateway
+  --> tests/ui/ws_x5_http_in_gateway.rs:30:5
+   |
+30 |     #[http_code(StatusCode::OK)]
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: `#[body]` does not read messages of a gateway. Use `#[message_body]`
+  --> tests/ui/ws_x5_http_in_gateway.rs:33:9
+   |
+33 |         #[body] dto: String,
+   |         ^^^^^^^
+
+error: `#[query]` does not read messages of a gateway. Use `#[message_body("page")]`
+  --> tests/ui/ws_x5_http_in_gateway.rs:34:9
+   |
+34 |         #[query("page")] page: i64,
+   |         ^^^^^^^^^^^^^^^^
+
+error: `#[header]` does not read messages of a gateway. Use `#[connected_socket]` and `client.handshake().headers`
+  --> tests/ui/ws_x5_http_in_gateway.rs:35:9
+   |
+35 |         #[header("x-role")] role: String,
+   |         ^^^^^^^^^^^^^^^^^^^
+
+error: `#[ctx]` does not read messages of a gateway. Use `#[connected_socket]` or `#[context]`
+  --> tests/ui/ws_x5_http_in_gateway.rs:36:9
+   |
+36 |         #[ctx] ctx: String,
+   |         ^^^^^^

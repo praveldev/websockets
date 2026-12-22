@@ -1,0 +1,93 @@
+[workspace]
+resolver = "3"
+members = ["macros"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/praveldev/websockets"
+
+[workspace.dependencies]
+pravel = { git = "https://github.com/praveldev/pravel", version = "=0.1.0" }
+pravel-testing = { git = "https://github.com/praveldev/pravel", version = "=0.1.0" }
+pravel-websockets-macros = { path = "macros", version = "=0.1.0" }
+axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio"] }
+# The sink and the stream of a WebSocket, which Axum already needs for its `ws` feature.
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+proc-macro2 = "1"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+quote = "1"
+redis = { version = "1.8", default-features = false, features = ["tokio-comp", "connection-manager"] }
+serde = "1"
+serde_json = "1"
+syn = { version = "2", features = ["full"] }
+tokio = "1.55"
+# The client of the tests of `pravel-websockets`, the version that Axum uses for its `ws` feature.
+tokio-tungstenite = "0.29"
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+tracing = "0.1.45"
+trybuild = "1"
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["fmt"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+indexing_slicing = "deny"
+
+[package]
+name = "pravel-websockets"
+description = "WebSocket gateways for pravel, the counterpart of @nestjs/websockets with @nestjs/platform-ws"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["websocket", "gateway", "realtime", "web", "nestjs"]
+categories = ["web-programming::websocket"]
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+# Brokers and stores for Redis (9.7.8 of the spec). Off by default: a build without them has no Redis client.
+redis = ["dep:redis"]
+# `rediss://` URLs. `pravel/tls` brings the one provider of cryptography: without one, `rustls` panics. The tests
+# of this crate cannot show it missing, since the dev-dependency on `pravel/tls` below turns it on for them.
+redis-tls = ["redis", "redis/tokio-rustls-comp", "pravel/tls"]
+
+[dependencies]
+pravel.workspace = true
+pravel-websockets-macros.workspace = true
+# `ws` is enabled here and not in the workspace entry, so that applications without gateways do not build it.
+axum = { workspace = true, features = ["ws"] }
+futures-util.workspace = true
+# Recovery tokens: 16 random bytes each.
+getrandom = "0.3"
+redis = { workspace = true, optional = true, features = ["streams"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+# The default identity of a session: a salted digest of the handshake credentials. Already in the lock file.
+sha2 = "0.11"
+tokio = { workspace = true, features = ["macros", "rt", "sync", "time"] }
+tracing.workspace = true
+
+[dev-dependencies]
+pravel-testing.workspace = true
+tokio = { workspace = true, features = ["macros", "net", "rt", "sync", "time"] }
+tokio-tungstenite.workspace = true
+# The test of a gateway over HTTPS: the application serves TLS (`tls` of `pravel`), the client speaks it.
+pravel = { workspace = true, features = ["tls"] }
+rustls.workspace = true
+tokio-rustls.workspace = true
+tracing-subscriber.workspace = true
