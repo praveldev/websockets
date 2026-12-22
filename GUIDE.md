@@ -2,16 +2,16 @@
 
 This page shows `@nestjs/websockets` with `@nestjs/platform-ws` in TypeScript, then the same thing with `pravel-websockets`. Every Rust block on this page compiles and runs as a doctest, except where it says otherwise.
 
-It is not on crates.io yet. Add it with the CLI, which takes it from GitHub:
+Add it with the CLI:
 
 ```bash
 pravel add pravel-websockets
 ```
 
-The result is a dependency on this repository:
+The result is this dependency:
 
 ```toml
-pravel-websockets = { git = "https://github.com/praveldev/websockets" }
+pravel-websockets = "0.1.0"
 ```
 
 Frames are JSON text, `{ "event": "..", "data": .. }`, both ways. This is the format of `@nestjs/platform-ws`, so a browser talks to a gateway with the plain `WebSocket` API. socket.io is not supported: see [Differences](#differences-from-nestjs).
@@ -811,7 +811,7 @@ socket.io needs sticky sessions because its long-polling spreads one session ove
 Redis is a cargo feature of `pravel-websockets`, not a crate of its own, and it is off by default. A build without it has no Redis client.
 
 ```toml
-pravel-websockets = { git = "https://github.com/praveldev/websockets", features = ["redis"] }
+pravel-websockets = { version = "0.1.0", features = ["redis"] }
 # use "redis-tls" instead for rediss:// URLs
 ```
 

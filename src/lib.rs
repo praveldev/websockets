@@ -33,7 +33,7 @@
 //! The Redis parts are features of the crate:
 //!
 //! ```toml
-//! pravel-websockets = { git = "https://github.com/praveldev/websockets", features = ["redis"] }   # "redis-tls" as well for rediss:// URLs
+//! pravel-websockets = { version = "0.1.0", features = ["redis"] }   # "redis-tls" as well for rediss:// URLs
 //! ```
 //!
 //! ```no_run

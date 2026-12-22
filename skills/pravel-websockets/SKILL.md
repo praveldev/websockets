@@ -8,8 +8,8 @@ description: "WebSocket gateways for Pravel (Rust), the counterpart of @nestjs/w
 ## Install
 
 ```toml
-pravel = { git = "https://github.com/praveldev/pravel" }
-pravel-websockets = { git = "https://github.com/praveldev/websockets" }
+pravel = "0.1.0"
+pravel-websockets = "0.1.0"
 serde = { version = "1", features = ["derive"] }
 ```
 

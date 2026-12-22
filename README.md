@@ -1,4 +1,4 @@
-![Pravel WebSockets: gateways, rooms and several nodes](assets/banner.png)
+![Pravel WebSockets: gateways, rooms and several nodes](https://raw.githubusercontent.com/praveldev/websockets/main/assets/banner.png)
 
 # Pravel WebSockets
 
@@ -6,20 +6,20 @@
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![Rust 1.100+](https://img.shields.io/badge/rust-1.100%2B-orange.svg)](Cargo.toml)
 
-> **Status: in development and not ready for production.** `pravel-websockets` is an extension of [Pravel](https://github.com/praveldev/pravel), a Rust framework with the structure of NestJS. It is not on crates.io, and its API may change before 1.0.
+> **Status: in development and not ready for production.** `pravel-websockets` is an extension of [Pravel](https://github.com/praveldev/pravel), a Rust framework with the structure of NestJS. Its API may change before 1.0.
 
 `pravel-websockets` is the counterpart of `@nestjs/websockets` with `@nestjs/platform-ws`: gateways with guards, pipes, interceptors and filters, rooms, several nodes over Redis, and recovery of a session after a reconnect.
 
-It is not on crates.io yet. Add it with the CLI, which takes it from GitHub:
+Add it with the CLI:
 
 ```bash
 pravel add pravel-websockets
 ```
 
-The result is a dependency on this repository:
+The result is this dependency:
 
 ```toml
-pravel-websockets = { git = "https://github.com/praveldev/websockets" }
+pravel-websockets = "0.1.0"
 ```
 
 Frames are JSON text, `{ "event": "..", "data": .. }`, both ways, so a browser talks to a gateway with the plain `WebSocket` API. socket.io is not supported.
